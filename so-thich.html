@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sở thích | Đoàn Văn Thành</title>
+  <meta name="description" content="Sở thích của Đoàn Văn Thành: lập trình app và web. Những thứ đã làm và các công cụ hay dùng.">
+  <meta name="author" content="Đoàn Văn Thành">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Đặt chế độ Giấy/Bảng trước khi trang hiện ra -->
+  <script src="js/che-do.js"></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <div class="to-giay">
+
+    <!-- ===== ĐẦU TRANG ===== -->
+    <header class="dau-trang">
+      <div class="dau-trang__trong">
+        <a class="ten-vo" href="index.html" aria-label="Thành, về trang Giới thiệu">Thành</a>
+
+        <button class="nut-muc-luc" type="button" aria-expanded="false" aria-controls="muc-luc">Mục lục</button>
+
+        <nav id="muc-luc" class="muc-luc" aria-label="Các trang trong vở">
+          <ul>
+            <li><a href="index.html">Giới thiệu</a></li>
+            <li><a href="truong-thpt.html">Trường THPT</a></li>
+            <li><a href="so-thich.html" aria-current="page">Sở thích</a></li>
+            <li><a href="the-thao.html">Thể thao</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="che-do" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" data-che-do="giay" aria-pressed="true">Giấy</button>
+          <button type="button" data-che-do="bang" aria-pressed="false">Bảng</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main id="noi-dung" class="trang-vo">
+      <p class="so-trang">Trang 3/5</p>
+
+      <section aria-labelledby="tieu-de-so-thich">
+        <p class="thu-ngay">
+          <time data-hom-nay datetime="2026-12-07">Thứ hai, ngày 7 tháng 12 năm 2026</time>
+        </p>
+        <h1 id="tieu-de-so-thich" class="tieu-de-trang">Mình thích lập trình app và web.</h1>
+        <p class="doan-mo-dau">
+          Thiếu công cụ nào thì mình thử tự viết công cụ đó. Trang này ghi lại mấy thứ mình
+          đã làm và những gì mình hay dùng.
+        </p>
+      </section>
+
+      <!-- Những thứ đã làm, có nút lọc theo loại -->
+      <section class="phan" aria-labelledby="tieu-de-da-lam">
+        <h2 id="tieu-de-da-lam" class="tieu-de-phan">Mấy thứ mình đã làm</h2>
+
+        <!-- Mỗi nút có data-loc trùng với data-loai của các mục bên dưới -->
+        <div class="bo-loc" role="group" aria-label="Lọc theo loại">
+          <button type="button" data-loc="tat-ca" aria-pressed="true">Tất cả</button>
+          <button type="button" data-loc="web" aria-pressed="false">Web</button>
+          <button type="button" data-loc="app" aria-pressed="false">App</button>
+          <button type="button" data-loc="tien-ich" aria-pressed="false">Tiện ích</button>
+        </div>
+        <p id="dem-ket-qua" class="dem-ket-qua" aria-live="polite">Đang hiện 5 trên 5 mục.</p>
+
+        <ul class="du-an">
+          <li data-loai="app">
+            <span class="loai">App</span>
+            <div>
+              <h3 class="tieu-de-nho">CalorieMate</h3>
+              <p>
+                Ứng dụng theo dõi calo, macro, buổi tập và cân nặng. Mình chạy nó dưới dạng
+                web app nên mở được trên cả điện thoại lẫn máy tính.
+              </p>
+              <p class="cong-nghe"><b>Dùng:</b> Flutter, Dart, Cloudflare Pages</p>
+            </div>
+          </li>
+
+          <li data-loai="web">
+            <span class="loai">Web</span>
+            <div>
+              <h3 class="tieu-de-nho">Website đặt phòng khách sạn</h3>
+              <p>
+                Đồ án môn học. Khách tìm phòng, đặt phòng, hủy theo chính sách hoàn tiền, dùng mã
+                giảm giá và viết đánh giá. Trang quản trị có thống kê, và có nút tìm khách sạn
+                gần vị trí của mình.
+              </p>
+              <p class="cong-nghe"><b>Dùng:</b> React, TypeScript, Node.js, Express, MySQL</p>
+            </div>
+          </li>
+
+          <li data-loai="tien-ich">
+            <span class="loai">Tiện ích</span>
+            <div>
+              <h3 class="tieu-de-nho">Dịch sang Tiếng Việt</h3>
+              <p>
+                Tiện ích cho Chrome. Bật công tắc lên là cả trang web, kể cả khung chat tiếng
+                nước ngoài, tự chuyển sang tiếng Việt.
+              </p>
+              <p class="cong-nghe"><b>Dùng:</b> JavaScript, Chrome Extension</p>
+            </div>
+          </li>
+
+          <li data-loai="tien-ich">
+            <span class="loai">Tiện ích</span>
+            <div>
+              <h3 class="tieu-de-nho">Bot Discord</h3>
+              <p>Con bot Discord mình tự viết và tự chạy trên máy tính của mình.</p>
+              <p class="cong-nghe"><b>Dùng:</b> Node.js, discord.js</p>
+            </div>
+          </li>
+
+          <li data-loai="web">
+            <span class="loai">Web</span>
+            <div>
+              <h3 class="tieu-de-nho">Cuốn vở này</h3>
+              <p>Website năm trang bạn đang xem, đồ án học phần Phát triển ứng dụng web.</p>
+              <p class="cong-nghe"><b>Dùng:</b> HTML, CSS, JavaScript</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Công cụ hay dùng -->
+      <section class="phan" aria-labelledby="tieu-de-cong-cu">
+        <h2 id="tieu-de-cong-cu" class="tieu-de-phan">Mình hay dùng gì</h2>
+
+        <dl class="bang-thong-tin">
+          <div>
+            <dt>Làm giao diện web</dt>
+            <dd>HTML, CSS, JavaScript, TypeScript, React</dd>
+          </div>
+          <div>
+            <dt>Phía máy chủ</dt>
+            <dd>Node.js, Express, MySQL</dd>
+          </div>
+          <div>
+            <dt>Làm app</dt>
+            <dd>Flutter, viết bằng ngôn ngữ Dart</dd>
+          </div>
+          <div>
+            <dt>Công cụ nhỏ trên máy tính</dt>
+            <dd>Python</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Vì sao thích -->
+      <section class="phan" aria-labelledby="tieu-de-vi-sao">
+        <h2 id="tieu-de-vi-sao" class="tieu-de-phan">Vì sao mình thích</h2>
+
+        <p>
+          Lập trình cho mình cảm giác tự tay làm ra được một thứ dùng được. App ghi calo và
+          tiện ích dịch đều là thứ mình viết ra để tự dùng.
+        </p>
+        <p>
+          Mấy thứ ở trên phần lớn dựa vào thư viện có sẵn như React hay Flutter. Học phần
+          Phát triển ứng dụng web cho mình dịp quay lại phần gốc: chỉ HTML, CSS và JavaScript
+          thuần, không có thư viện nào làm hộ.
+        </p>
+      </section>
+
+      <!-- Lật trang -->
+      <nav class="lat-trang" aria-label="Lật trang">
+        <a class="truoc" href="truong-thpt.html">
+          <span class="nhan">Trang trước</span>
+          <span class="ten">Trường THPT Nguyễn Huệ</span>
+        </a>
+        <a class="sau" href="the-thao.html">
+          <span class="nhan">Trang sau</span>
+          <span class="ten">Thể thao</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- ===== CHÂN TRANG ===== -->
+    <footer class="chan-trang">
+      <p><strong>Đoàn Văn Thành</strong>, lớp CNTT3.K24, Khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+      <p>Đồ án học phần Phát triển ứng dụng web, năm học 2026 - 2027.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/so-thich.js" defer></script>
+</body>
+</html>

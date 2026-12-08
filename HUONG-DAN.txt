@@ -1,0 +1,79 @@
+WEBSITE GIỚI THIỆU BẢN THÂN - ĐOÀN VĂN THÀNH
+Đồ án học phần Phát triển ứng dụng web
+MSSV 233148201127 - Lớp CNTT3.K24 - Trường Đại học Hải Phòng
+==============================================================
+
+
+1. CÁCH MỞ
+
+   Bấm đúp vào tệp index.html. Không cần cài đặt gì và không cần mạng.
+   Nên dùng Chrome, Edge hoặc Firefox bản mới.
+
+
+2. NĂM TRANG
+
+   index.html         Giới thiệu bản thân
+   truong-thpt.html   Trường THPT Nguyễn Huệ
+   so-thich.html      Sở thích: lập trình app và web
+   the-thao.html      Thể thao
+   lien-he.html       Liên hệ và lưu bút
+
+
+3. CẤU TRÚC THƯ MỤC
+
+   css/style.css      Toàn bộ giao diện. Đầu tệp có mục lục 12 phần.
+   js/che-do.js       Nhớ chế độ Giấy hoặc Bảng, nạp trong <head>.
+   js/main.js         Phần dùng chung: công tắc Giấy/Bảng, nút Mục lục
+                      trên điện thoại, dòng thứ ngày, tính tuổi của trường.
+   js/so-thich.js     Lọc danh sách theo loại (trang Sở thích).
+   js/the-thao.js     Thời khóa biểu vận động (trang Thể thao).
+   js/lien-he.js      Kiểm tra biểu mẫu và cuốn lưu bút (trang Liên hệ).
+   fonts/             Hai phông chữ Be Vietnam Pro và Playwrite VN,
+                      giấy phép mở SIL OFL, có kèm tệp giấy phép.
+   images/            Biểu tượng trang và hình hoa phượng (tự vẽ bằng SVG).
+
+
+4. NHỮNG CHỖ NÊN SỬA THEO Ý BẠN
+
+   a) Ảnh thẻ ở trang Giới thiệu
+      Chép ảnh của bạn vào thư mục images với tên anh-the.jpg.
+      Mở index.html, tìm chữ "anh-the.jpg" rồi xóa hai dấu chú thích
+      <!-- và --> bao quanh thẻ <img>. Ảnh dọc tỉ lệ 3:4 là đẹp nhất.
+
+   b) Email, số điện thoại ở trang Liên hệ
+      Mở lien-he.html, tìm chữ "example.com", điền thông tin thật
+      rồi xóa dấu chú thích bao quanh.
+
+   c) Phần cảm nghĩ cá nhân
+      Mục "Điều mình mang theo" (truong-thpt.html) và mục "Vì sao mình
+      thích" (so-thich.html) nên viết lại theo đúng kỷ niệm của bạn.
+
+   d) Danh sách "Mấy thứ mình đã làm" (so-thich.html)
+      Mỗi mục là một thẻ <li data-loai="...">. Giá trị data-loai phải là
+      web, app hoặc tien-ich thì nút lọc mới nhận ra.
+
+   e) Năm học
+      Nhãn vở ở trang Giới thiệu và chân của cả năm trang đang ghi
+      2026 - 2027.
+
+
+5. NGUỒN THÔNG TIN
+
+   - Trường THPT Nguyễn Huệ: trang tin của trường,
+     https://thptnguyenhue.haiphong.edu.vn
+     (ngày thành lập 3/9/1999, địa chỉ, các hoạt động của trường).
+   - Mức vận động khuyến nghị: Hướng dẫn về hoạt động thể lực và hành vi
+     tĩnh tại của Tổ chức Y tế Thế giới (WHO), năm 2020.
+   - Địa chỉ Trường Đại học Hải Phòng: 171 Phan Đăng Lưu, Kiến An, Hải Phòng.
+
+
+6. GHI CHÚ KỸ THUẬT
+
+   - Website chỉ dùng HTML, CSS và JavaScript, không có thư viện ngoài.
+   - Cuốn lưu bút và thời khóa biểu vận động lưu bằng localStorage, tức là
+     lưu ngay trên trình duyệt của người xem. Website không có máy chủ nên
+     không gửi dữ liệu đi đâu. Đổi máy hoặc đổi trình duyệt thì không thấy
+     dữ liệu cũ.
+   - Chế độ Giấy hoặc Bảng cũng được nhớ bằng localStorage.
+   - Giao diện tự co giãn theo ba mức: màn hình rộng, dưới 1000px và
+     dưới 760px (điện thoại).

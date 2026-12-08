@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trường THPT Nguyễn Huệ | Đoàn Văn Thành</title>
+  <meta name="description" content="Giới thiệu Trường THPT Nguyễn Huệ ở Kiến Thụy, Hải Phòng, nơi Đoàn Văn Thành học ba năm cấp ba.">
+  <meta name="author" content="Đoàn Văn Thành">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Đặt chế độ Giấy/Bảng trước khi trang hiện ra -->
+  <script src="js/che-do.js"></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <div class="to-giay">
+
+    <!-- ===== ĐẦU TRANG ===== -->
+    <header class="dau-trang">
+      <div class="dau-trang__trong">
+        <a class="ten-vo" href="index.html" aria-label="Thành, về trang Giới thiệu">Thành</a>
+
+        <button class="nut-muc-luc" type="button" aria-expanded="false" aria-controls="muc-luc">Mục lục</button>
+
+        <nav id="muc-luc" class="muc-luc" aria-label="Các trang trong vở">
+          <ul>
+            <li><a href="index.html">Giới thiệu</a></li>
+            <li><a href="truong-thpt.html" aria-current="page">Trường THPT</a></li>
+            <li><a href="so-thich.html">Sở thích</a></li>
+            <li><a href="the-thao.html">Thể thao</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="che-do" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" data-che-do="giay" aria-pressed="true">Giấy</button>
+          <button type="button" data-che-do="bang" aria-pressed="false">Bảng</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main id="noi-dung" class="trang-vo">
+      <p class="so-trang">Trang 2/5</p>
+
+      <!-- Tấm bảng lớp: ngày thành lập trường và tên trường viết bằng phấn -->
+      <section class="bang-lop" aria-labelledby="ten-truong">
+        <p class="thu-ngay"><time datetime="1999-09-03">Ngày 3 tháng 9 năm 1999</time></p>
+        <h1 id="ten-truong">Trường THPT Nguyễn Huệ</h1>
+        <p>
+          Ngôi trường ở Kiến Thụy, Hải Phòng, nơi mình học ba năm cấp ba.
+          Ngày ghi ở góc bảng là ngày trường được thành lập.
+        </p>
+        <div class="bang-lop__mang" aria-hidden="true"><i></i><i></i><i></i></div>
+      </section>
+
+      <!-- Vài nét về trường -->
+      <section class="phan" aria-labelledby="tieu-de-vai-net">
+        <p class="ghi-le">Nguồn: trang tin của trường, thptnguyenhue.haiphong.edu.vn</p>
+        <h2 id="tieu-de-vai-net" class="tieu-de-phan">Vài nét về trường</h2>
+
+        <dl class="bang-thong-tin">
+          <div>
+            <dt>Tên đầy đủ</dt>
+            <dd>Trường Trung học phổ thông Nguyễn Huệ</dd>
+          </div>
+          <div>
+            <dt>Ngày thành lập</dt>
+            <dd>Ngày 3 tháng 9 năm 1999</dd>
+          </div>
+          <div>
+            <dt>Tuổi của trường</dt>
+            <!-- Con số được main.js tính lại theo ngày hôm nay -->
+            <dd><span data-so-nam="1999-09-03">27</span> năm, tính đến hôm nay</dd>
+          </div>
+          <div>
+            <dt>Địa chỉ hiện nay</dt>
+            <dd>Xã Kiến Thụy, thành phố Hải Phòng</dd>
+          </div>
+          <div>
+            <dt>Địa chỉ trước tháng 7 năm 2025</dt>
+            <dd>Thị trấn Núi Đối, huyện Kiến Thụy, thành phố Hải Phòng</dd>
+          </div>
+          <div>
+            <dt>Trang tin của trường</dt>
+            <dd><a href="https://thptnguyenhue.haiphong.edu.vn" target="_blank" rel="noopener">thptnguyenhue.haiphong.edu.vn</a></dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Trường mang tên ai -->
+      <section class="phan" aria-labelledby="tieu-de-ten-truong">
+        <h2 id="tieu-de-ten-truong" class="tieu-de-phan">Trường mang tên ai</h2>
+
+        <div class="hai-cot">
+          <div>
+            <p>
+              Nguyễn Huệ (1753 - 1792) là thủ lĩnh phong trào Tây Sơn, sau lên ngôi hoàng đế và
+              lấy niên hiệu Quang Trung. Sử sách gọi ông là người anh hùng áo vải.
+            </p>
+            <p>
+              Năm 1785, ông chỉ huy trận Rạch Gầm - Xoài Mút, đánh tan quân Xiêm. Tết Kỷ Dậu 1789,
+              ông đưa quân ra Bắc, thắng trận Ngọc Hồi - Đống Đa và đuổi quân Thanh khỏi Thăng Long.
+            </p>
+            <p>
+              Ở Việt Nam có nhiều trường mang tên Nguyễn Huệ. Trường của mình là trường ở
+              Kiến Thụy, Hải Phòng.
+            </p>
+          </div>
+
+          <aside class="phieu" aria-labelledby="tieu-de-phieu">
+            <h3 id="tieu-de-phieu">Nguyễn Huệ qua các năm</h3>
+            <ol>
+              <li><b>1753</b> <span>Ra đời</span></li>
+              <li><b>1771</b> <span>Cùng Nguyễn Nhạc và Nguyễn Lữ dựng cờ khởi nghĩa Tây Sơn</span></li>
+              <li><b>1785</b> <span>Thắng trận Rạch Gầm - Xoài Mút</span></li>
+              <li><b>1788</b> <span>Lên ngôi hoàng đế, niên hiệu Quang Trung</span></li>
+              <li><b>1789</b> <span>Thắng trận Ngọc Hồi - Đống Đa</span></li>
+              <li><b>1792</b> <span>Qua đời</span></li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Kiến Thụy, nơi trường đứng -->
+      <section class="phan" aria-labelledby="tieu-de-kien-thuy">
+        <h2 id="tieu-de-kien-thuy" class="tieu-de-phan">Kiến Thụy, nơi trường đứng</h2>
+
+        <p>
+          Kiến Thụy nằm ở phía nam khu trung tâm Hải Phòng. Vùng này có núi Đối, có sông Đa Độ,
+          và vào thế kỷ 16 từng là đất Dương Kinh của nhà Mạc.
+        </p>
+
+        <div class="goc-phuong">
+          <img class="phuong" src="images/phuong.svg" alt="Bông hoa phượng đỏ" width="72" height="72">
+          <p>
+            Hải Phòng còn được gọi là thành phố hoa phượng đỏ. Với học trò ở đây, phượng nở là
+            hết năm học, là mùa thi và mùa viết lưu bút.
+          </p>
+        </div>
+      </section>
+
+      <!-- Các mốc thời gian -->
+      <section class="phan" aria-labelledby="tieu-de-moc">
+        <h2 id="tieu-de-moc" class="tieu-de-phan">Các mốc của trường</h2>
+
+        <ol class="dong-thoi-gian">
+          <li>
+            <span class="moc">Ngày 3 tháng 9 năm 1999</span>
+            <h3 class="tieu-de-nho">Trường được thành lập</h3>
+            <p>Trường THPT Nguyễn Huệ ra đời ở huyện Kiến Thụy, Hải Phòng.</p>
+          </li>
+          <li>
+            <span class="moc">Năm 2019</span>
+            <h3 class="tieu-de-nho">Kỷ niệm 20 năm thành lập</h3>
+            <p>Thầy cô và học sinh dựng nhiều tiết mục văn nghệ cho ngày kỷ niệm.</p>
+          </li>
+          <li>
+            <span class="moc">Tháng 7 năm 2025</span>
+            <h3 class="tieu-de-nho">Địa chỉ mới</h3>
+            <p>
+              Cả nước bỏ cấp huyện và sắp xếp lại cấp xã. Từ đó địa chỉ của trường là
+              xã Kiến Thụy, thành phố Hải Phòng.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Hoạt động ngoài giờ học -->
+      <section class="phan" aria-labelledby="tieu-de-hoat-dong">
+        <p class="ghi-le">Theo các bản tin trên trang của trường</p>
+        <h2 id="tieu-de-hoat-dong" class="tieu-de-phan">Ngoài giờ học</h2>
+
+        <ul class="danh-sach">
+          <li>Giải bóng đá nam của trường. Cuối tháng 11 năm 2026, giải của năm học 2026 - 2027 đã đá tới vòng tứ kết.</li>
+          <li>Ngày hội STEM. Ngày hội của năm học 2025 - 2026 diễn ra vào tháng 3 năm 2026.</li>
+          <li>Văn nghệ trong các dịp lễ, như dịp kỷ niệm 20 năm thành lập trường.</li>
+          <li>Sinh hoạt dưới cờ theo chủ đề, ví dụ buổi tuyên truyền an toàn giao thông tháng 10 năm 2023 do Đoàn trường tổ chức cùng cảnh sát giao thông.</li>
+          <li>Hội thao Giáo dục quốc phòng và an ninh cấp huyện, năm học 2024 - 2025.</li>
+        </ul>
+      </section>
+
+      <!-- Điều mình mang theo -->
+      <section class="phan" aria-labelledby="tieu-de-mang-theo">
+        <h2 id="tieu-de-mang-theo" class="tieu-de-phan">Điều mình mang theo</h2>
+
+        <p>
+          Ba năm ở Nguyễn Huệ cho mình nền tảng để thi vào đại học. Mình biết ơn các thầy cô
+          đã dạy mình ở đây.
+        </p>
+        <p>
+          Nếu bạn cũng từng học ở Nguyễn Huệ, ghé trang Liên hệ viết cho mình vài dòng lưu bút nhé.
+        </p>
+        <div class="hang-nut">
+          <a class="nut nut--chinh" href="lien-he.html#luu-but">Viết lưu bút</a>
+        </div>
+      </section>
+
+      <!-- Lật trang -->
+      <nav class="lat-trang" aria-label="Lật trang">
+        <a class="truoc" href="index.html">
+          <span class="nhan">Trang trước</span>
+          <span class="ten">Giới thiệu bản thân</span>
+        </a>
+        <a class="sau" href="so-thich.html">
+          <span class="nhan">Trang sau</span>
+          <span class="ten">Sở thích</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- ===== CHÂN TRANG ===== -->
+    <footer class="chan-trang">
+      <p><strong>Đoàn Văn Thành</strong>, lớp CNTT3.K24, Khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+      <p>Đồ án học phần Phát triển ứng dụng web, năm học 2026 - 2027.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

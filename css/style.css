@@ -1,0 +1,1775 @@
+/* =========================================================
+   VỞ CỦA THÀNH - style.css
+   Đồ án học phần Phát triển ứng dụng web
+   Sinh viên: Đoàn Văn Thành - MSSV 233148201127 - Lớp CNTT3.K24
+   ---------------------------------------------------------
+   Ý tưởng giao diện: mỗi trang web là một trang vở ô ly.
+   - Chế độ "Giấy": giấy ô ly, mực tím, kẻ lề đỏ.
+   - Chế độ "Bảng": bảng xanh kẻ ô, chữ phấn.
+
+   MỤC LỤC
+    1. Phông chữ
+    2. Biến dùng chung (màu, chữ, kích thước) cho hai chế độ
+    3. Thiết lập chung
+    4. Khung trang vở: tờ giấy, đầu trang, lề đỏ, chân trang
+    5. Thành phần dùng chung
+    6. Trang Giới thiệu
+    7. Trang Trường THPT
+    8. Trang Sở thích
+    9. Trang Thể thao
+   10. Trang Liên hệ
+   11. Màn hình nhỏ (responsive)
+   12. Giảm chuyển động và in ấn
+   ========================================================= */
+
+
+/* ---------- 1. PHÔNG CHỮ ----------
+   Hai phông đều có giấy phép mở (SIL OFL) và được để sẵn trong
+   thư mục fonts/ nên website chạy được cả khi không có mạng.
+   - Be Vietnam Pro: chữ in, dùng cho tiêu đề và nội dung.
+   - Playwrite VN: chữ viết tay theo mẫu chữ tập viết ở tiểu học. */
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playwrite VN";
+  src: url("../fonts/PlaywriteVN-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------- 2. BIẾN DÙNG CHUNG ----------
+   Mọi màu sắc đều khai báo ở đây. Đổi chế độ chỉ là đổi giá trị
+   của các biến này, phần CSS còn lại giữ nguyên. */
+
+:root {
+  /* Chế độ Giấy (mặc định) */
+  --mat-ban: #e7eaf6;        /* mặt bàn, phần nằm ngoài tờ giấy */
+  --giay: #fbfcff;           /* giấy vở */
+  --giay-phu: #f0f2fb;       /* nền phụ: ô nhập, hàng bảng */
+  --giay-noi: #ffffff;       /* nhãn vở, phiếu dán lên giấy */
+  --ke-o: #e9ecf9;           /* dòng kẻ ô ly nhỏ */
+  --ke-o-dam: #d3d9f1;       /* dòng kẻ ô ly đậm */
+  --vien: #c5cbe6;           /* đường viền, đường kẻ bảng */
+  --muc: #1d1b3a;            /* mực chữ in */
+  --muc-nhat: #56537a;       /* chữ phụ */
+  --muc-tim: #4630b5;        /* mực tím: chữ viết tay, liên kết, nút */
+  --muc-tim-dam: #35238f;    /* mực tím khi rê chuột */
+  --phuong: #e0362c;         /* đỏ hoa phượng: kẻ lề, gạch chân */
+  --phuong-chu: #bf2a20;     /* đỏ dùng cho chữ, đủ tương phản */
+  --chu-tren-nut: #ffffff;
+  --dat: #17694a;            /* thông báo thành công */
+  --bang: #17392f;           /* bảng xanh ở trang Trường THPT */
+  --bang-khung: #b7bdc9;     /* khung nhôm của bảng */
+  --phan-trang: #f3f1e7;
+  --phan-vang: #f2d16b;
+  --phan-hong: #f28b82;
+
+  /* Phông chữ */
+  --chu-in: "Be Vietnam Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+  --chu-viet: "Playwrite VN", "Segoe Script", "Comic Sans MS", cursive;
+
+  /* Kích thước */
+  --o: 8px;                  /* cạnh một ô ly nhỏ */
+  --le: 168px;               /* bề rộng lề trái */
+  --rong-to-giay: 1240px;    /* bề rộng lớn nhất của tờ giấy */
+  --cao-dau-trang: 64px;
+  --rong-doan-van: 64ch;     /* độ dài dòng dễ đọc */
+
+  /* Báo cho trình duyệt biết trang đang sáng hay tối, để mũi tên của
+     ô chọn, nút tăng giảm của ô số... được vẽ cho hợp màu */
+  color-scheme: light;
+}
+
+/* Chế độ Bảng: bảng xanh, phấn trắng */
+:root[data-che-do="bang"] {
+  --mat-ban: #0e241e;
+  --giay: #17392f;
+  --giay-phu: #1e4539;
+  --giay-noi: #1e4539;
+  --ke-o: rgba(255, 255, 255, 0.035);
+  --ke-o-dam: rgba(255, 255, 255, 0.08);
+  --vien: rgba(243, 241, 231, 0.28);
+  --muc: #f3f1e7;
+  --muc-nhat: #bccac2;
+  --muc-tim: #f2d16b;
+  --muc-tim-dam: #f7dd8c;
+  --phuong: #f28b82;
+  --phuong-chu: #f6a39b;
+  --chu-tren-nut: #17392f;
+  --dat: #9be3b5;
+  --bang: #1e4539;
+  --bang-khung: #8a929c;
+  color-scheme: dark;
+}
+
+
+/* ---------- 3. THIẾT LẬP CHUNG ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--cao-dau-trang) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--mat-ban);
+  color: var(--muc);
+  font-family: var(--chu-in);
+  font-size: 1.0625rem;      /* 17px */
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;          /* chữ Việt có dấu chồng nên không để thấp hơn */
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--rong-doan-van);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--muc-tim);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--muc-tim-dam);
+  text-decoration-color: var(--phuong);
+}
+
+/* Viền nhìn thấy rõ khi di chuyển bằng bàn phím */
+:focus-visible {
+  outline: 3px solid var(--muc-tim);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Liên kết "bỏ qua" cho người dùng bàn phím, chỉ hiện khi được chọn */
+.bo-qua {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.bo-qua:focus {
+  top: 12px;
+  color: var(--chu-tren-nut);
+}
+
+/* Chữ chỉ dành cho trình đọc màn hình */
+.chi-doc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ---------- 4. KHUNG TRANG VỞ ---------- */
+
+/* Tờ giấy: nằm giữa màn hình, nền kẻ ô ly.
+   Bốn lớp nền chồng lên nhau: kẻ đậm ngang, kẻ đậm dọc (4 ô một vạch),
+   kẻ nhỏ ngang, kẻ nhỏ dọc. */
+.to-giay {
+  max-width: var(--rong-to-giay);
+  min-height: 100vh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--giay);
+  background-image:
+    linear-gradient(var(--ke-o-dam) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ke-o-dam) 1px, transparent 1px),
+    linear-gradient(var(--ke-o) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ke-o) 1px, transparent 1px);
+  background-size:
+    calc(var(--o) * 4) calc(var(--o) * 4),
+    calc(var(--o) * 4) calc(var(--o) * 4),
+    var(--o) var(--o),
+    var(--o) var(--o);
+  box-shadow: 0 0 0 1px var(--vien);
+}
+
+/* Đầu trang: luôn dính ở mép trên khi cuộn */
+.dau-trang {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--giay);
+  border-bottom: 1px solid var(--vien);
+}
+
+.dau-trang__trong {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--cao-dau-trang);
+  padding: 0 32px;
+}
+
+/* Tên chủ vở, viết tay bằng mực tím */
+.ten-vo {
+  font-family: var(--chu-viet);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muc-tim);
+  text-decoration: none;
+  padding: 12px 0 16px;
+  white-space: nowrap;
+}
+
+.ten-vo:hover {
+  color: var(--muc-tim-dam);
+}
+
+/* Thanh điều hướng giữa năm trang */
+.muc-luc {
+  margin-left: auto;
+}
+
+.muc-luc ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.muc-luc a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--muc);
+  font-weight: 500;
+  font-size: 0.975rem;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.muc-luc a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--phuong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* Trang đang mở: gạch chân đỏ như gạch bằng thước */
+.muc-luc a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--phuong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* Nút "Mục lục" chỉ hiện trên màn hình nhỏ */
+.nut-muc-luc {
+  display: none;
+  margin-left: auto;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1.5px solid var(--muc);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Công tắc Giấy / Bảng */
+.che-do {
+  display: flex;
+  border: 1.5px solid var(--muc);
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.che-do button {
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.che-do button[aria-pressed="true"] {
+  background: var(--muc);
+  color: var(--giay);
+}
+
+.che-do button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Phần thân trang vở. Bên trái chừa lề, đường kẻ lề màu đỏ
+   được vẽ bằng ::before chạy suốt chiều cao trang. */
+.trang-vo {
+  position: relative;
+  flex: 1;
+  padding: 48px 48px 72px calc(var(--le) + 40px);
+}
+
+.trang-vo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--le);
+  width: 2px;
+  background: var(--phuong);
+  opacity: 0.85;
+}
+
+/* Số trang viết tay ở lề */
+.so-trang {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  width: calc(var(--le) - 20px);
+  margin: 0;
+  text-align: right;
+  font-family: var(--chu-viet);
+  font-size: 0.8125rem;
+  line-height: 2;
+  color: var(--muc-tim);
+}
+
+/* Mỗi phần nội dung trong trang */
+.phan {
+  position: relative;
+  margin-top: 88px;
+}
+
+/* Ghi chú bên lề: dùng để ghi nguồn tham khảo, giống ghi chú ở lề vở */
+.ghi-le {
+  position: absolute;
+  top: 2px;
+  right: calc(100% + 60px);
+  width: calc(var(--le) - 36px);
+  margin: 0;
+  text-align: right;
+  font-family: var(--chu-viet);
+  font-size: 0.75rem;
+  line-height: 2;
+  color: var(--muc-tim);
+  overflow-wrap: anywhere;
+}
+
+/* Chân trang */
+.chan-trang {
+  border-top: 1px solid var(--vien);
+  background: var(--giay);
+  padding: 24px 32px 28px calc(var(--le) + 40px);
+  font-size: 0.9rem;
+  color: var(--muc-nhat);
+}
+
+.chan-trang p {
+  margin: 0;
+  max-width: none;
+}
+
+.chan-trang strong {
+  color: var(--muc);
+  font-weight: 600;
+}
+
+
+/* ---------- 5. THÀNH PHẦN DÙNG CHUNG ---------- */
+
+/* Dòng thứ ngày viết tay ở đầu trang vở */
+.thu-ngay {
+  margin: 0 0 20px;
+  font-family: var(--chu-viet);
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--muc-tim);
+}
+
+/* Tiêu đề lớn của trang */
+.tieu-de-trang {
+  font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 14em;
+  text-wrap: balance;        /* chia các dòng của tiêu đề cho đều nhau */
+}
+
+/* Đoạn mở đầu, chữ to hơn nội dung thường */
+.doan-mo-dau {
+  margin-top: 24px;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  max-width: 58ch;
+}
+
+/* Tiêu đề từng phần: gạch chân đỏ, thẳng như kẻ bằng thước */
+.tieu-de-phan {
+  margin-bottom: 28px;
+  font-size: clamp(1.6rem, 3vw, 2.125rem);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--phuong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  text-decoration-skip-ink: none;
+  line-height: 1.5;
+}
+
+.tieu-de-nho {
+  margin-bottom: 8px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Nút bấm */
+.nut {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 2px solid var(--muc-tim);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.nut--chinh {
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+}
+
+.nut--chinh:hover {
+  background: var(--muc-tim-dam);
+  border-color: var(--muc-tim-dam);
+  color: var(--chu-tren-nut);
+}
+
+.nut--phu {
+  background: transparent;
+  color: var(--muc-tim);
+}
+
+.nut--phu:hover {
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+}
+
+.nut--nho {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  border-width: 1.5px;
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Bảng thông tin dạng "tên mục - nội dung", kẻ dòng như trong vở */
+.bang-thong-tin {
+  margin: 0;
+  max-width: 720px;
+  border-top: 2px solid var(--muc);
+}
+
+.bang-thong-tin > div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vien);
+}
+
+.bang-thong-tin dt {
+  color: var(--muc-nhat);
+  font-size: 0.95rem;
+}
+
+.bang-thong-tin dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Dòng thời gian: các mốc nối bằng một nét mực dọc */
+.dong-thoi-gian {
+  list-style: none;
+  max-width: 720px;
+  border-left: 2px solid var(--muc-tim);
+  margin-left: 6px;
+}
+
+.dong-thoi-gian li {
+  position: relative;
+  padding: 0 0 28px 28px;
+}
+
+.dong-thoi-gian li:last-child {
+  padding-bottom: 0;
+}
+
+/* Chấm mực ở mỗi mốc */
+.dong-thoi-gian li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--giay);
+  border: 3px solid var(--muc-tim);
+}
+
+.dong-thoi-gian .moc {
+  display: block;
+  font-family: var(--chu-viet);
+  font-size: 0.875rem;
+  line-height: 2;
+  color: var(--muc-tim);
+}
+
+.dong-thoi-gian p {
+  margin: 0;
+}
+
+/* Lật trang: liên kết sang trang trước và trang sau */
+.lat-trang {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 96px;
+  padding-top: 24px;
+  border-top: 2px solid var(--muc);
+}
+
+.lat-trang a {
+  display: block;
+  text-decoration: none;
+}
+
+.lat-trang .nhan {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muc-nhat);
+}
+
+.lat-trang .ten {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.lat-trang a:hover .ten {
+  text-decoration-color: var(--phuong);
+}
+
+.lat-trang .sau {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Hai cột: nội dung chính và phần phụ bên phải */
+.hai-cot {
+  display: grid;
+  grid-template-columns: minmax(0, var(--rong-doan-van)) minmax(200px, 280px);
+  gap: 64px;
+  justify-content: start;
+  align-items: start;
+}
+
+/* Bông phượng nhỏ trang trí */
+.phuong {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+
+/* Phông Playwrite VN có nét khá mảnh. Thêm một viền chữ rất mỏng
+   cùng màu để nét "bút mực" đậm và dễ đọc hơn ở cỡ chữ nhỏ. */
+.ten-vo,
+.so-trang,
+.ghi-le,
+.thu-ngay,
+.dong-thoi-gian .moc,
+.nhan-vo dd,
+.anh-the figcaption,
+.muc-luc-vo .trang,
+.bang-lop h1,
+.du-an .loai,
+.loi-nhan__chu {
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
+
+/* ---------- 6. TRANG GIỚI THIỆU ---------- */
+
+.mo-dau {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+/* Nhãn vở: tấm nhãn dán trên bìa vở, phần in sẵn và phần tự viết tay */
+.nhan-vo {
+  position: relative;
+  margin: 0;
+  padding: 22px 28px 26px;
+  background: var(--giay-noi);
+  border: 2px solid var(--muc-tim);
+  border-radius: 14px;
+  outline: 1px solid var(--muc-tim);
+  outline-offset: -8px;
+  box-shadow: 7px 7px 0 var(--ke-o-dam);
+  transform: rotate(-1.6deg);
+}
+
+.nhan-vo__ten {
+  margin: 0 0 6px;
+  max-width: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--muc-tim);
+}
+
+.nhan-vo dl {
+  margin: 0;
+}
+
+.nhan-vo dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.nhan-vo dt {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muc-nhat);
+}
+
+/* Phần viết tay nằm trên dòng chấm */
+.nhan-vo dd {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--chu-viet);
+  font-size: 0.9375rem;
+  line-height: 2.7;
+  color: var(--muc-tim);
+  border-bottom: 1.5px dotted var(--muc-nhat);
+  white-space: nowrap;
+}
+
+/* Hiệu ứng duy nhất khi mở trang: chữ trên nhãn vở hiện dần từ trái
+   sang phải, như đang được viết. Mỗi dòng trễ hơn dòng trước một nhịp. */
+.nhan-vo dd span {
+  display: inline-block;
+  clip-path: inset(-40% 100% -40% -4%);
+  animation: viet-chu 0.7s ease-out forwards;
+  animation-delay: calc(var(--thu-tu, 0) * 0.5s + 0.35s);
+}
+
+@keyframes viet-chu {
+  to {
+    clip-path: inset(-40% -4% -40% -4%);
+  }
+}
+
+/* Ảnh thẻ 3x4 kẹp vào trang vở */
+.anh-the {
+  position: relative;
+  width: 190px;
+  margin: 8px 0 0 16px;
+  transform: rotate(2.2deg);
+}
+
+.anh-the__khung {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--giay-noi);
+  border: 1px solid var(--vien);
+  padding: 8px;
+  box-shadow: 5px 5px 0 var(--ke-o-dam);
+}
+
+/* Khi chưa có ảnh thật: hiện một hình vẽ chân dung bằng nét mực */
+.anh-the__trong {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--giay-phu);
+  color: var(--muc-tim);
+}
+
+.anh-the__trong svg {
+  width: 82%;
+  height: auto;
+  display: block;
+}
+
+.anh-the__khung img {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: cover;
+}
+
+/* Chiếc kẹp giấy vẽ bằng CSS */
+.anh-the::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -20px;
+  left: 26px;
+  width: 16px;
+  height: 52px;
+  border: 3px solid #8e97ad;
+  border-radius: 10px;
+  transform: rotate(-8deg);
+}
+
+.anh-the figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--chu-viet);
+  font-size: 0.75rem;
+  line-height: 2;
+  color: var(--muc-tim);
+}
+
+/* Mục lục cuốn vở: tên trang ......... số trang */
+.muc-luc-vo {
+  list-style: none;
+  max-width: 720px;
+}
+
+.muc-luc-vo li {
+  border-bottom: 1px solid var(--vien);
+}
+
+.muc-luc-vo a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 0;
+  color: var(--muc);
+  text-decoration: none;
+}
+
+.muc-luc-vo .ten {
+  font-weight: 600;
+}
+
+.muc-luc-vo .cham {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 2px dotted var(--muc-nhat);
+  transform: translateY(-5px);
+}
+
+.muc-luc-vo .trang {
+  font-family: var(--chu-viet);
+  font-size: 0.8125rem;
+  color: var(--muc-tim);
+  white-space: nowrap;
+}
+
+.muc-luc-vo a:hover .ten {
+  text-decoration: underline;
+  text-decoration-color: var(--phuong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.muc-luc-vo .dang-xem {
+  color: var(--muc-nhat);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 7. TRANG TRƯỜNG THPT ---------- */
+
+/* Tấm bảng lớp: nền xanh kẻ ô mờ, chữ phấn, khung nhôm, máng phấn */
+.bang-lop {
+  position: relative;
+  padding: 44px 48px 64px;
+  background-color: var(--bang);
+  background-image:
+    radial-gradient(ellipse at 18% 28%, rgba(255, 255, 255, 0.07), transparent 46%),
+    radial-gradient(ellipse at 82% 76%, rgba(255, 255, 255, 0.05), transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+  border: 8px solid var(--bang-khung);
+  border-radius: 6px;
+  color: var(--phan-trang);
+}
+
+.bang-lop .thu-ngay {
+  color: var(--phan-vang);
+  text-align: right;
+}
+
+/* Tên trường viết phấn giữa bảng, gạch chân bằng phấn vàng */
+.bang-lop h1 {
+  font-family: var(--chu-viet);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4.6vw, 3.25rem);
+  line-height: 1.9;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: var(--phan-vang);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 14px;
+}
+
+.bang-lop p {
+  margin: 28px auto 0;
+  max-width: 56ch;
+  text-align: center;
+  color: var(--phan-trang);
+}
+
+/* Máng phấn và ba viên phấn */
+.bang-lop__mang {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: var(--bang-khung);
+}
+
+.bang-lop__mang i {
+  position: absolute;
+  bottom: 14px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.bang-lop__mang i:nth-child(1) {
+  right: 96px;
+  width: 34px;
+  background: var(--phan-trang);
+}
+
+.bang-lop__mang i:nth-child(2) {
+  right: 54px;
+  width: 26px;
+  background: var(--phan-vang);
+}
+
+.bang-lop__mang i:nth-child(3) {
+  right: 26px;
+  width: 18px;
+  background: var(--phan-hong);
+}
+
+/* Phiếu ghi các mốc về Nguyễn Huệ */
+.phieu {
+  margin: 0;
+  padding: 20px 22px 22px;
+  background: var(--giay-noi);
+  border: 1px solid var(--vien);
+  border-top: 5px solid var(--muc-tim);
+}
+
+.phieu h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.phieu ol {
+  list-style: none;
+  font-size: 0.925rem;
+  line-height: 1.6;
+}
+
+.phieu li {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--vien);
+}
+
+.phieu li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.phieu b {
+  font-weight: 700;
+  color: var(--muc-tim);
+}
+
+.goc-phuong {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.goc-phuong .phuong {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+
+/* ---------- 8. TRANG SỞ THÍCH ---------- */
+
+/* Hàng nút lọc theo loại */
+.bo-loc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bo-loc button {
+  padding: 7px 16px;
+  background: var(--giay-noi);
+  border: 1.5px solid var(--muc-tim);
+  border-radius: 6px;
+  color: var(--muc-tim);
+  font-weight: 600;
+  font-size: 0.925rem;
+  cursor: pointer;
+}
+
+.bo-loc button:hover {
+  background: var(--giay-phu);
+}
+
+.bo-loc button[aria-pressed="true"] {
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+}
+
+.dem-ket-qua {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--muc-nhat);
+}
+
+/* Danh sách những thứ đã làm: mỗi thứ một hàng, kẻ dòng ở dưới */
+.du-an {
+  list-style: none;
+  max-width: 860px;
+  border-top: 2px solid var(--muc);
+}
+
+.du-an li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--vien);
+}
+
+.du-an .loai {
+  font-family: var(--chu-viet);
+  font-size: 0.8125rem;
+  line-height: 2.1;
+  color: var(--muc-tim);
+}
+
+.du-an p {
+  margin: 0 0 8px;
+}
+
+.du-an .cong-nghe {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muc-nhat);
+}
+
+.du-an .cong-nghe b {
+  font-weight: 600;
+  color: var(--muc);
+}
+
+
+/* ---------- 9. TRANG THỂ THAO ---------- */
+
+/* Bảng thường, dùng cho bảng các môn thể thao */
+.bang-ke {
+  width: 100%;
+  max-width: 860px;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+
+.bang-ke caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--muc-nhat);
+}
+
+.bang-ke th,
+.bang-ke td {
+  padding: 12px 14px 12px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--vien);
+}
+
+.bang-ke thead th {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muc-nhat);
+  border-bottom: 2px solid var(--muc);
+}
+
+.bang-ke tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Cột "Cường độ" không xuống dòng */
+.bang-ke td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.cuon-ngang {
+  overflow-x: auto;
+}
+
+/* Thời khóa biểu vận động: bảy ô cho bảy ngày */
+.tkb {
+  max-width: 860px;
+  padding: 24px;
+  background: var(--giay-noi);
+  border: 2px solid var(--muc);
+}
+
+.tkb__luoi {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--vien);
+}
+
+.tkb__o {
+  padding: 10px 8px 12px;
+  border-right: 1px solid var(--vien);
+  text-align: center;
+}
+
+.tkb__o:last-child {
+  border-right: 0;
+}
+
+.tkb__o label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 0.925rem;
+}
+
+.tkb__o input {
+  width: 100%;
+  padding: 8px 4px;
+  text-align: center;
+  background: var(--giay-phu);
+  border: 1.5px solid var(--vien);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.tkb__o input:focus-visible {
+  border-color: var(--muc-tim);
+}
+
+.tkb__don-vi {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muc-nhat);
+}
+
+.tkb__tong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 24px;
+}
+
+.tkb__so {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tkb__dich {
+  color: var(--muc-nhat);
+}
+
+/* Thanh tiến độ so với mức 150 phút, dùng thẻ <progress> của HTML.
+   Mỗi trình duyệt vẽ thẻ này một kiểu nên phải tắt kiểu mặc định
+   (appearance: none) rồi tô lại phần nền và phần đã đạt. */
+.thanh-tien-do {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--giay-phu);
+  border: 1.5px solid var(--muc);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Chrome, Edge, Safari */
+.thanh-tien-do::-webkit-progress-bar {
+  background: var(--giay-phu);
+}
+
+.thanh-tien-do::-webkit-progress-value {
+  background: var(--muc-tim);
+}
+
+/* Firefox */
+.thanh-tien-do::-moz-progress-bar {
+  background: var(--muc-tim);
+}
+
+.tkb__nhan-xet {
+  margin: 14px 0 0;
+  font-weight: 500;
+}
+
+.tkb__chan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--vien);
+  font-size: 0.875rem;
+  color: var(--muc-nhat);
+}
+
+.tkb__chan p {
+  margin: 0;
+}
+
+/* Danh sách mẹo, đánh dấu đầu dòng bằng gạch đỏ */
+.danh-sach {
+  list-style: none;
+  max-width: var(--rong-doan-van);
+}
+
+.danh-sach li {
+  position: relative;
+  padding: 0 0 14px 28px;
+}
+
+.danh-sach li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 16px;
+  height: 2px;
+  background: var(--phuong);
+}
+
+
+/* ---------- 10. TRANG LIÊN HỆ ---------- */
+
+.lien-he {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.dia-chi {
+  font-style: normal;
+  max-width: 420px;
+  padding: 18px 0 18px 20px;
+  border-left: 3px solid var(--muc-tim);
+  line-height: 1.8;
+}
+
+.dia-chi strong {
+  font-size: 1.125rem;
+}
+
+/* Biểu mẫu viết lưu bút */
+.bieu-mau {
+  max-width: 520px;
+  padding: 24px;
+  background: var(--giay-noi);
+  border: 2px solid var(--muc);
+}
+
+.o-nhap {
+  margin-bottom: 18px;
+}
+
+.o-nhap label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.o-nhap .phu {
+  font-weight: 400;
+  color: var(--muc-nhat);
+}
+
+.o-nhap input,
+.o-nhap select,
+.o-nhap textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--giay-phu);
+  border: 1.5px solid var(--vien);
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.o-nhap textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.o-nhap input:focus-visible,
+.o-nhap select:focus-visible,
+.o-nhap textarea:focus-visible {
+  border-color: var(--muc-tim);
+}
+
+/* Ô đang có lỗi */
+.o-nhap [aria-invalid="true"] {
+  border-color: var(--phuong);
+  border-width: 2px;
+}
+
+.o-nhap .loi {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--phuong-chu);
+}
+
+.o-nhap .dem-chu {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muc-nhat);
+  text-align: right;
+}
+
+.trang-thai {
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: var(--dat);
+}
+
+.ghi-chu-nho {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  color: var(--muc-nhat);
+}
+
+/* Cuốn lưu bút: mỗi lời nhắn viết tay trên dòng kẻ */
+.luu-but__dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.luu-but__dau .tieu-de-phan {
+  margin-bottom: 0;
+}
+
+.luu-but__danh-sach {
+  list-style: none;
+}
+
+.loi-nhan {
+  margin-bottom: 20px;
+  padding: 6px 20px 14px;
+  background-color: var(--giay-noi);
+  border: 1px solid var(--vien);
+  border-left: 3px solid var(--phuong);
+}
+
+/* Chữ viết tay có dòng cao 2.6em, nền kẻ một vạch mỗi 2.6em
+   nên chữ luôn nằm trên dòng kẻ. */
+.loi-nhan__chu {
+  margin: 0;
+  max-width: none;
+  font-family: var(--chu-viet);
+  font-size: 0.9375rem;
+  line-height: 2.6em;
+  color: var(--muc-tim);
+  background-image: linear-gradient(
+    transparent calc(2.6em - 1px),
+    var(--vien) calc(2.6em - 1px)
+  );
+  background-size: 100% 2.6em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.loi-nhan__ky {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--muc-nhat);
+}
+
+.loi-nhan__ky b {
+  color: var(--muc);
+  font-weight: 600;
+}
+
+.nut-xoa {
+  padding: 2px 10px;
+  background: transparent;
+  border: 1px solid var(--vien);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  color: var(--muc-nhat);
+  cursor: pointer;
+}
+
+.nut-xoa:hover {
+  border-color: var(--phuong);
+  color: var(--phuong-chu);
+}
+
+.luu-but__trong {
+  padding: 28px 24px;
+  background: var(--giay-noi);
+  border: 2px dashed var(--vien);
+  color: var(--muc-nhat);
+  max-width: none;
+}
+
+
+/* ---------- 11. MÀN HÌNH NHỎ ---------- */
+
+/* Máy tính bảng và màn hình hẹp: thu lề, xếp các cột thành một cột */
+@media (max-width: 1000px) {
+  :root {
+    --le: 104px;
+  }
+
+  .mo-dau,
+  .hai-cot,
+  .lien-he {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .nhan-vo {
+    max-width: 440px;
+  }
+
+  .anh-the {
+    margin-left: 0;
+  }
+
+  .phieu {
+    max-width: 440px;
+  }
+}
+
+/* Điện thoại: lề chỉ còn một khoảng nhỏ, thanh điều hướng thu vào nút Mục lục */
+@media (max-width: 760px) {
+  :root {
+    --le: 18px;
+    --cao-dau-trang: 56px;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .dau-trang__trong {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .ten-vo {
+    font-size: 1.125rem;
+  }
+
+  .nut-muc-luc {
+    display: inline-block;
+  }
+
+  .muc-luc {
+    display: none;
+    order: 5;
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid var(--vien);
+  }
+
+  .muc-luc.dang-mo {
+    display: block;
+  }
+
+  .muc-luc ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 0 10px;
+  }
+
+  .muc-luc a {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--ke-o-dam);
+    border-radius: 0;
+  }
+
+  .trang-vo {
+    padding: 28px 18px 56px 38px;
+  }
+
+  /* Số trang và ghi chú lề không còn chỗ ở lề nên chuyển vào trong dòng */
+  .so-trang,
+  .ghi-le {
+    position: static;
+    width: auto;
+    text-align: left;
+    margin-bottom: 6px;
+  }
+
+  .phan {
+    margin-top: 64px;
+  }
+
+  .chan-trang {
+    padding: 20px 18px 24px 38px;
+  }
+
+  .doan-mo-dau {
+    font-size: 1.0625rem;
+  }
+
+  .nhan-vo {
+    padding: 18px 20px 22px;
+    transform: rotate(-1deg);
+  }
+
+  .nhan-vo dd {
+    white-space: normal;
+  }
+
+  .bang-thong-tin > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .bang-lop {
+    padding: 28px 20px 52px;
+    border-width: 6px;
+  }
+
+  .bang-lop h1 {
+    text-underline-offset: 10px;
+  }
+
+  .goc-phuong {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .du-an li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Bảng các môn: màn hình hẹp không đủ chỗ cho bốn cột, nên mỗi hàng
+     thành một khối. Tên cột lấy từ thuộc tính data-nhan của từng ô. */
+  .bang-ke thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bang-ke tbody,
+  .bang-ke tr,
+  .bang-ke th,
+  .bang-ke td,
+  .bang-ke caption {
+    display: block;
+  }
+
+  /* Bảng xếp theo cột dọc để dòng chú thích nằm dưới cùng */
+  .bang-ke {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bang-ke caption {
+    order: 2;
+  }
+
+  .bang-ke tbody {
+    border-top: 2px solid var(--muc);
+  }
+
+  .bang-ke tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--vien);
+  }
+
+  .bang-ke th,
+  .bang-ke td {
+    padding: 0;
+    border: 0;
+  }
+
+  .bang-ke tbody th {
+    margin-bottom: 4px;
+    font-size: 1.0625rem;
+  }
+
+  .bang-ke td {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  .bang-ke td:nth-child(2) {
+    white-space: normal;
+  }
+
+  .bang-ke td::before {
+    content: attr(data-nhan);
+    color: var(--muc-nhat);
+    font-size: 0.9rem;
+  }
+
+  /* Thời khóa biểu: mỗi ngày một hàng ngang */
+  .tkb {
+    padding: 16px;
+  }
+
+  .tkb__luoi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tkb__o {
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr) 2.5em;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--vien);
+    text-align: left;
+  }
+
+  .tkb__o:last-child {
+    border-bottom: 0;
+  }
+
+  .tkb__o label,
+  .tkb__don-vi {
+    margin: 0;
+  }
+
+  .lat-trang {
+    flex-direction: column;
+    margin-top: 72px;
+  }
+
+  .lat-trang .sau {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .bieu-mau {
+    padding: 18px;
+  }
+}
+
+
+/* ---------- 12. GIẢM CHUYỂN ĐỘNG VÀ IN ẤN ---------- */
+
+/* Người dùng đã chọn "giảm chuyển động" trong hệ điều hành:
+   bỏ hiệu ứng viết chữ và cuộn mượt. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nhan-vo dd span {
+    animation: none;
+    clip-path: none;
+  }
+
+  .nut {
+    transition: none;
+  }
+}
+
+/* Khi in: bỏ nền kẻ ô và thanh điều hướng cho đỡ tốn mực */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .to-giay {
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .dau-trang,
+  .lat-trang,
+  .che-do,
+  .bo-qua {
+    display: none;
+  }
+
+  .nhan-vo dd span {
+    animation: none;
+    clip-path: none;
+  }
+}

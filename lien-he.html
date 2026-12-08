@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên hệ và lưu bút | Đoàn Văn Thành</title>
+  <meta name="description" content="Cách liên lạc với Đoàn Văn Thành và cuốn lưu bút để lại lời nhắn.">
+  <meta name="author" content="Đoàn Văn Thành">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Đặt chế độ Giấy/Bảng trước khi trang hiện ra -->
+  <script src="js/che-do.js"></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <div class="to-giay">
+
+    <!-- ===== ĐẦU TRANG ===== -->
+    <header class="dau-trang">
+      <div class="dau-trang__trong">
+        <a class="ten-vo" href="index.html" aria-label="Thành, về trang Giới thiệu">Thành</a>
+
+        <button class="nut-muc-luc" type="button" aria-expanded="false" aria-controls="muc-luc">Mục lục</button>
+
+        <nav id="muc-luc" class="muc-luc" aria-label="Các trang trong vở">
+          <ul>
+            <li><a href="index.html">Giới thiệu</a></li>
+            <li><a href="truong-thpt.html">Trường THPT</a></li>
+            <li><a href="so-thich.html">Sở thích</a></li>
+            <li><a href="the-thao.html">Thể thao</a></li>
+            <li><a href="lien-he.html" aria-current="page">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="che-do" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" data-che-do="giay" aria-pressed="true">Giấy</button>
+          <button type="button" data-che-do="bang" aria-pressed="false">Bảng</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main id="noi-dung" class="trang-vo">
+      <p class="so-trang">Trang 5/5</p>
+
+      <section aria-labelledby="tieu-de-lien-he">
+        <p class="thu-ngay">
+          <time data-hom-nay datetime="2026-12-07">Thứ hai, ngày 7 tháng 12 năm 2026</time>
+        </p>
+        <h1 id="tieu-de-lien-he" class="tieu-de-trang">Liên hệ và lưu bút</h1>
+        <p class="doan-mo-dau">
+          Muốn nhắn gì cho mình thì viết vào cuốn lưu bút bên dưới. Lớp và trường của mình
+          cũng ghi ngay ở đây.
+        </p>
+      </section>
+
+      <!-- Nơi tìm mình -->
+      <section class="phan" aria-labelledby="tieu-de-noi-tim">
+        <h2 id="tieu-de-noi-tim" class="tieu-de-phan">Tìm mình ở đâu</h2>
+
+        <address class="dia-chi">
+          <strong>Đoàn Văn Thành</strong><br>
+          Lớp CNTT3.K24, Khoa Công nghệ thông tin<br>
+          Trường Đại học Hải Phòng<br>
+          171 Phan Đăng Lưu, Kiến An, Hải Phòng
+          <!-- Muốn hiện thêm email hoặc số điện thoại: xóa hai dấu chú thích
+               bao quanh các dòng dưới đây rồi điền thông tin của bạn.
+          <br>Email: <a href="mailto:ten-cua-ban@example.com">ten-cua-ban@example.com</a>
+          <br>Điện thoại: <a href="tel:0900000000">0900 000 000</a>
+          -->
+        </address>
+      </section>
+
+      <!-- Lưu bút: biểu mẫu bên trái, các lời nhắn bên phải -->
+      <section id="luu-but" class="phan" aria-labelledby="tieu-de-viet">
+        <div class="lien-he">
+
+          <div>
+            <h2 id="tieu-de-viet" class="tieu-de-phan">Viết lưu bút</h2>
+
+            <!-- novalidate: tắt thông báo mặc định của trình duyệt,
+                 việc kiểm tra dữ liệu do lien-he.js đảm nhận -->
+            <form id="bieu-mau-luu-but" class="bieu-mau" novalidate>
+              <div class="o-nhap">
+                <label for="ten">Tên của bạn</label>
+                <input id="ten" name="ten" type="text" autocomplete="name" maxlength="40"
+                       aria-describedby="loi-ten">
+                <p class="loi" id="loi-ten" hidden></p>
+              </div>
+
+              <div class="o-nhap">
+                <label for="vai-tro">Bạn là</label>
+                <select id="vai-tro" name="vai-tro">
+                  <option>Bạn học</option>
+                  <option>Thầy cô</option>
+                  <option>Người thân</option>
+                  <option>Khách ghé qua</option>
+                </select>
+              </div>
+
+              <div class="o-nhap">
+                <label for="loi-nhan">Lời nhắn <span class="phu">(10 đến 300 ký tự)</span></label>
+                <textarea id="loi-nhan" name="loi-nhan" maxlength="300"
+                          aria-describedby="loi-loi-nhan dem-chu"></textarea>
+                <p class="loi" id="loi-loi-nhan" hidden></p>
+                <p class="dem-chu" id="dem-chu">0 / 300 ký tự</p>
+              </div>
+
+              <button type="submit" class="nut nut--chinh">Viết vào lưu bút</button>
+
+              <p class="trang-thai" id="trang-thai" role="status" aria-live="polite"></p>
+              <p class="ghi-chu-nho">
+                Website chưa có máy chủ nên lời nhắn chỉ được lưu trên trình duyệt này.
+              </p>
+            </form>
+          </div>
+
+          <div>
+            <div class="luu-but__dau">
+              <h2 class="tieu-de-phan">Cuốn lưu bút</h2>
+              <button type="button" class="nut nut--phu nut--nho" id="xoa-het" hidden>Xóa hết</button>
+            </div>
+
+            <!-- Các lời nhắn do lien-he.js vẽ ra -->
+            <ul class="luu-but__danh-sach" id="danh-sach-luu-but"></ul>
+            <p class="luu-but__trong" id="luu-but-trong">Chưa có lời nhắn nào. Bạn viết dòng đầu tiên nhé.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Lật trang -->
+      <nav class="lat-trang" aria-label="Lật trang">
+        <a class="truoc" href="the-thao.html">
+          <span class="nhan">Trang trước</span>
+          <span class="ten">Thể thao</span>
+        </a>
+        <a class="sau" href="index.html">
+          <span class="nhan">Về trang đầu</span>
+          <span class="ten">Giới thiệu bản thân</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- ===== CHÂN TRANG ===== -->
+    <footer class="chan-trang">
+      <p><strong>Đoàn Văn Thành</strong>, lớp CNTT3.K24, Khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+      <p>Đồ án học phần Phát triển ứng dụng web, năm học 2026 - 2027.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/lien-he.js" defer></script>
+</body>
+</html>

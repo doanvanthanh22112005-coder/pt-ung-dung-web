@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu bản thân | Đoàn Văn Thành</title>
+  <meta name="description" content="Trang giới thiệu bản thân của Đoàn Văn Thành, sinh viên lớp CNTT3.K24, Trường Đại học Hải Phòng. Đồ án học phần Phát triển ứng dụng web.">
+  <meta name="author" content="Đoàn Văn Thành">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Đặt chế độ Giấy/Bảng trước khi trang hiện ra -->
+  <script src="js/che-do.js"></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <div class="to-giay">
+
+    <!-- ===== ĐẦU TRANG: tên chủ vở, điều hướng, công tắc Giấy/Bảng ===== -->
+    <header class="dau-trang">
+      <div class="dau-trang__trong">
+        <a class="ten-vo" href="index.html" aria-label="Thành, về trang Giới thiệu">Thành</a>
+
+        <button class="nut-muc-luc" type="button" aria-expanded="false" aria-controls="muc-luc">Mục lục</button>
+
+        <nav id="muc-luc" class="muc-luc" aria-label="Các trang trong vở">
+          <ul>
+            <li><a href="index.html" aria-current="page">Giới thiệu</a></li>
+            <li><a href="truong-thpt.html">Trường THPT</a></li>
+            <li><a href="so-thich.html">Sở thích</a></li>
+            <li><a href="the-thao.html">Thể thao</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="che-do" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" data-che-do="giay" aria-pressed="true">Giấy</button>
+          <button type="button" data-che-do="bang" aria-pressed="false">Bảng</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main id="noi-dung" class="trang-vo">
+      <p class="so-trang">Trang 1/5</p>
+
+      <!-- Lời chào và nhãn vở -->
+      <section class="mo-dau" aria-labelledby="loi-chao">
+        <div>
+          <p class="thu-ngay">
+            <time data-hom-nay datetime="2026-12-07">Thứ hai, ngày 7 tháng 12 năm 2026</time>
+          </p>
+          <h1 id="loi-chao" class="tieu-de-trang">Xin chào, mình là Thành.</h1>
+          <p class="doan-mo-dau">
+            Tên đầy đủ của mình là Đoàn Văn Thành. Mình học ngành Công nghệ thông tin,
+            lớp CNTT3.K24, Trường Đại học Hải Phòng. Cuốn vở này có năm trang, kể về mình,
+            về trường cấp ba, sở thích, thể thao và cách liên lạc với mình.
+          </p>
+          <div class="hang-nut">
+            <a class="nut nut--chinh" href="#ve-minh">Đọc tiếp về mình</a>
+            <a class="nut nut--phu" href="lien-he.html#luu-but">Viết lưu bút cho mình</a>
+          </div>
+        </div>
+
+        <!-- Nhãn vở: phần in sẵn là <dt>, phần "viết tay" là <dd> -->
+        <div class="nhan-vo" role="group" aria-label="Nhãn vở">
+          <p class="nhan-vo__ten">NHÃN VỞ</p>
+          <dl>
+            <div>
+              <dt>Trường:</dt>
+              <dd><span style="--thu-tu: 0">Đại học Hải Phòng</span></dd>
+            </div>
+            <div>
+              <dt>Lớp:</dt>
+              <dd><span style="--thu-tu: 1">CNTT3.K24</span></dd>
+            </div>
+            <div>
+              <dt>Họ và tên:</dt>
+              <dd><span style="--thu-tu: 2">Đoàn Văn Thành</span></dd>
+            </div>
+            <div>
+              <dt>Mã sinh viên:</dt>
+              <dd><span style="--thu-tu: 3">233148201127</span></dd>
+            </div>
+            <div>
+              <dt>Môn:</dt>
+              <dd><span style="--thu-tu: 4">Phát triển ứng dụng web</span></dd>
+            </div>
+            <div>
+              <dt>Năm học:</dt>
+              <dd><span style="--thu-tu: 5">2026 - 2027</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Đôi dòng về mình -->
+      <section id="ve-minh" class="phan" aria-labelledby="tieu-de-ve-minh">
+        <h2 id="tieu-de-ve-minh" class="tieu-de-phan">Đôi dòng về mình</h2>
+
+        <div class="hai-cot">
+          <div>
+            <p>
+              Mình học cấp ba ở Trường THPT Nguyễn Huệ, Kiến Thụy, Hải Phòng. Học xong mình vào
+              ngành Công nghệ thông tin của Trường Đại học Hải Phòng và hiện là sinh viên
+              lớp CNTT3.K24, khóa 24.
+            </p>
+            <p>
+              Thứ mình thích nhất là lập trình app và web. Gõ vài dòng lệnh, bấm chạy thử, thấy nó
+              hiện lên đúng ý là mình vui cả buổi. Mấy thứ mình làm thường bắt đầu từ việc của
+              chính mình: cần theo dõi bữa ăn thì viết app ghi calo, đọc trang nước ngoài mỏi mắt
+              thì viết tiện ích dịch.
+            </p>
+            <p>
+              Website này là đồ án học phần Phát triển ứng dụng web. Trang viết bằng HTML, CSS và
+              JavaScript thuần, không dùng thư viện ngoài. Giao diện lấy ý tưởng từ cuốn vở ô ly
+              và tấm bảng xanh thời đi học, nên góc trên có nút đổi giữa Giấy và Bảng.
+            </p>
+          </div>
+
+          <!-- Ảnh thẻ 3x4.
+               Muốn dùng ảnh thật: chép ảnh vào thư mục images với tên anh-the.jpg,
+               rồi xóa hai dấu chú thích bao quanh thẻ <img> ở dưới. -->
+          <figure class="anh-the">
+            <div class="anh-the__khung">
+              <div class="anh-the__trong" aria-hidden="true">
+                <svg viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M38 50 C36 30 50 20 64 22 C78 24 86 36 82 52"/>
+                  <path d="M40 48 C40 68 48 80 60 80 C72 80 80 68 80 50"/>
+                  <path d="M40 46 C50 46 60 40 66 32 C70 40 76 44 82 46"/>
+                  <path d="M52 78 L52 90 M68 78 L68 90"/>
+                  <path d="M12 130 C14 104 30 94 52 90 C56 96 64 96 68 90 C90 94 106 104 108 130"/>
+                </svg>
+              </div>
+              <!-- <img src="images/anh-the.jpg" alt="Ảnh thẻ của Đoàn Văn Thành" width="300" height="400"> -->
+            </div>
+            <figcaption>Thành, lớp CNTT3.K24</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Con đường học tập -->
+      <section class="phan" aria-labelledby="tieu-de-hoc-tap">
+        <h2 id="tieu-de-hoc-tap" class="tieu-de-phan">Con đường học tập</h2>
+
+        <ol class="dong-thoi-gian">
+          <li>
+            <span class="moc">Cấp ba</span>
+            <h3 class="tieu-de-nho">Trường THPT Nguyễn Huệ</h3>
+            <p>
+              Ba năm học ở Kiến Thụy, Hải Phòng, dưới mái trường mang tên vua Quang Trung.
+              <a href="truong-thpt.html">Xem trang về trường</a>.
+            </p>
+          </li>
+          <li>
+            <span class="moc">Năm 2023</span>
+            <h3 class="tieu-de-nho">Trường Đại học Hải Phòng</h3>
+            <p>Vào ngành Công nghệ thông tin, lớp CNTT3.K24, khóa 24 của trường.</p>
+          </li>
+          <li>
+            <span class="moc">Năm 2026</span>
+            <h3 class="tieu-de-nho">Học phần Phát triển ứng dụng web</h3>
+            <p>Làm đồ án học phần, chính là website bạn đang xem.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Mục lục cuốn vở -->
+      <section class="phan" aria-labelledby="tieu-de-muc-luc">
+        <h2 id="tieu-de-muc-luc" class="tieu-de-phan">Mục lục cuốn vở</h2>
+
+        <ol class="muc-luc-vo">
+          <li>
+            <a href="index.html" aria-current="page">
+              <span class="ten">Giới thiệu bản thân <span class="dang-xem">(đang xem)</span></span>
+              <span class="cham" aria-hidden="true"></span>
+              <span class="trang">trang 1</span>
+            </a>
+          </li>
+          <li>
+            <a href="truong-thpt.html">
+              <span class="ten">Trường THPT Nguyễn Huệ</span>
+              <span class="cham" aria-hidden="true"></span>
+              <span class="trang">trang 2</span>
+            </a>
+          </li>
+          <li>
+            <a href="so-thich.html">
+              <span class="ten">Sở thích: lập trình app và web</span>
+              <span class="cham" aria-hidden="true"></span>
+              <span class="trang">trang 3</span>
+            </a>
+          </li>
+          <li>
+            <a href="the-thao.html">
+              <span class="ten">Thể thao</span>
+              <span class="cham" aria-hidden="true"></span>
+              <span class="trang">trang 4</span>
+            </a>
+          </li>
+          <li>
+            <a href="lien-he.html">
+              <span class="ten">Liên hệ và lưu bút</span>
+              <span class="cham" aria-hidden="true"></span>
+              <span class="trang">trang 5</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Lật trang -->
+      <nav class="lat-trang" aria-label="Lật trang">
+        <a class="sau" href="truong-thpt.html">
+          <span class="nhan">Trang sau</span>
+          <span class="ten">Trường THPT Nguyễn Huệ</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- ===== CHÂN TRANG ===== -->
+    <footer class="chan-trang">
+      <p><strong>Đoàn Văn Thành</strong>, lớp CNTT3.K24, Khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+      <p>Đồ án học phần Phát triển ứng dụng web, năm học 2026 - 2027.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

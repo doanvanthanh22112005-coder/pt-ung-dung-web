@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thể thao | Đoàn Văn Thành</title>
+  <meta name="description" content="Thể thao cho người ngồi máy tính cả ngày: nên vận động bao nhiêu, mấy môn dễ bắt đầu và thời khóa biểu vận động trong tuần.">
+  <meta name="author" content="Đoàn Văn Thành">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Đặt chế độ Giấy/Bảng trước khi trang hiện ra -->
+  <script src="js/che-do.js"></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <div class="to-giay">
+
+    <!-- ===== ĐẦU TRANG ===== -->
+    <header class="dau-trang">
+      <div class="dau-trang__trong">
+        <a class="ten-vo" href="index.html" aria-label="Thành, về trang Giới thiệu">Thành</a>
+
+        <button class="nut-muc-luc" type="button" aria-expanded="false" aria-controls="muc-luc">Mục lục</button>
+
+        <nav id="muc-luc" class="muc-luc" aria-label="Các trang trong vở">
+          <ul>
+            <li><a href="index.html">Giới thiệu</a></li>
+            <li><a href="truong-thpt.html">Trường THPT</a></li>
+            <li><a href="so-thich.html">Sở thích</a></li>
+            <li><a href="the-thao.html" aria-current="page">Thể thao</a></li>
+            <li><a href="lien-he.html">Liên hệ</a></li>
+          </ul>
+        </nav>
+
+        <div class="che-do" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" data-che-do="giay" aria-pressed="true">Giấy</button>
+          <button type="button" data-che-do="bang" aria-pressed="false">Bảng</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main id="noi-dung" class="trang-vo">
+      <p class="so-trang">Trang 4/5</p>
+
+      <section aria-labelledby="tieu-de-the-thao">
+        <p class="thu-ngay">
+          <time data-hom-nay datetime="2026-12-07">Thứ hai, ngày 7 tháng 12 năm 2026</time>
+        </p>
+        <h1 id="tieu-de-the-thao" class="tieu-de-trang">Thể thao cho người ngồi máy tính cả ngày</h1>
+        <p class="doan-mo-dau">
+          Học Công nghệ thông tin là ngồi rất nhiều. Trang này mình ghi lại những điều tìm hiểu
+          được về vận động, kèm một thời khóa biểu nhỏ để tự theo dõi số phút vận động trong tuần.
+        </p>
+      </section>
+
+      <!-- Vận động bao nhiêu là đủ -->
+      <section class="phan" aria-labelledby="tieu-de-bao-nhieu">
+        <p class="ghi-le">Nguồn: Tổ chức Y tế Thế giới, hướng dẫn về hoạt động thể lực, năm 2020</p>
+        <h2 id="tieu-de-bao-nhieu" class="tieu-de-phan">Vận động bao nhiêu là đủ</h2>
+
+        <p>
+          Theo hướng dẫn năm 2020 của Tổ chức Y tế Thế giới, người lớn từ 18 đến 64 tuổi nên
+          vận động cường độ vừa từ 150 đến 300 phút mỗi tuần. Nếu vận động cường độ mạnh thì
+          cần từ 75 đến 150 phút.
+        </p>
+        <p>
+          Mỗi tuần cũng nên có ít nhất 2 ngày tập các bài làm khỏe cơ. Hướng dẫn còn khuyên
+          bớt thời gian ngồi yên, vì vận động ở mức nào cũng tốt hơn không vận động.
+        </p>
+        <p>
+          Cách phân biệt nhanh hai mức cường độ: ở mức vừa, bạn vẫn nói chuyện được nhưng không
+          hát nổi. Ở mức mạnh, bạn chỉ nói được vài từ là phải lấy hơi.
+        </p>
+      </section>
+
+      <!-- Mấy môn dễ bắt đầu -->
+      <section class="phan" aria-labelledby="tieu-de-mon">
+        <h2 id="tieu-de-mon" class="tieu-de-phan">Mấy môn dễ bắt đầu</h2>
+
+        <div class="cuon-ngang">
+          <table class="bang-ke">
+            <caption>Cường độ ghi trong bảng là mức thường gặp khi chơi ở mức phong trào.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Môn</th>
+                <th scope="col">Cường độ</th>
+                <th scope="col">Cần chuẩn bị</th>
+                <th scope="col">Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Đi bộ nhanh</th>
+                <td data-nhan="Cường độ">Vừa</td>
+                <td data-nhan="Cần chuẩn bị">Một đôi giày êm</td>
+                <td data-nhan="Ghi chú">Dễ bắt đầu nhất, đi quanh sân trường cũng được.</td>
+              </tr>
+              <tr>
+                <th scope="row">Chạy bộ</th>
+                <td data-nhan="Cường độ">Mạnh</td>
+                <td data-nhan="Cần chuẩn bị">Giày chạy</td>
+                <td data-nhan="Ghi chú">Mới tập thì xen kẽ chạy và đi bộ.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bóng đá</th>
+                <td data-nhan="Cường độ">Mạnh</td>
+                <td data-nhan="Cần chuẩn bị">Bóng, sân và đủ người</td>
+                <td data-nhan="Ghi chú">Trường cấp ba của mình có giải bóng đá nam, năm học 2026 - 2027 vẫn tổ chức.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cầu lông</th>
+                <td data-nhan="Cường độ">Vừa đến mạnh</td>
+                <td data-nhan="Cần chuẩn bị">Vợt, cầu và một khoảng sân</td>
+                <td data-nhan="Ghi chú">Đánh đôi nhẹ hơn đánh đơn.</td>
+              </tr>
+              <tr>
+                <th scope="row">Bơi</th>
+                <td data-nhan="Cường độ">Vừa đến mạnh</td>
+                <td data-nhan="Cần chuẩn bị">Bể bơi</td>
+                <td data-nhan="Ghi chú">Nước đỡ trọng lượng cơ thể nên khớp ít chịu lực hơn.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Thời khóa biểu vận động: nhập số phút mỗi ngày, trang tự cộng -->
+      <section class="phan" aria-labelledby="tieu-de-tkb">
+        <h2 id="tieu-de-tkb" class="tieu-de-phan">Thời khóa biểu vận động</h2>
+
+        <p>
+          Điền số phút bạn vận động mỗi ngày. Trang tự cộng lại và so với mức 150 phút mỗi tuần.
+        </p>
+
+        <div id="tkb" class="tkb" role="group" aria-labelledby="tieu-de-tkb">
+          <div class="tkb__luoi">
+            <div class="tkb__o">
+              <label for="thu-2">Thứ 2</label>
+              <input id="thu-2" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="thu-3">Thứ 3</label>
+              <input id="thu-3" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="thu-4">Thứ 4</label>
+              <input id="thu-4" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="thu-5">Thứ 5</label>
+              <input id="thu-5" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="thu-6">Thứ 6</label>
+              <input id="thu-6" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="thu-7">Thứ 7</label>
+              <input id="thu-7" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+            <div class="tkb__o">
+              <label for="chu-nhat">Chủ nhật</label>
+              <input id="chu-nhat" type="number" min="0" max="600" step="5" inputmode="numeric" placeholder="0">
+              <span class="tkb__don-vi">phút</span>
+            </div>
+          </div>
+
+          <div class="tkb__tong">
+            <span class="tkb__so" id="tong-phut">0</span>
+            <span class="tkb__dich">trên 150 phút mỗi tuần</span>
+          </div>
+
+          <!-- Thẻ <progress> có sẵn của HTML: value là số phút đã có, max là mức 150 -->
+          <progress class="thanh-tien-do" id="thanh-tien-do" max="150" value="0"
+                    aria-label="Số phút vận động trong tuần so với mức 150 phút">0 trên 150 phút</progress>
+
+          <p class="tkb__nhan-xet" id="nhan-xet" aria-live="polite">Chưa có phút nào. Điền thử một ngày xem.</p>
+
+          <div class="tkb__chan">
+            <p>Số liệu được lưu trên trình duyệt này, lần sau mở lại vẫn còn.</p>
+            <button type="button" class="nut nut--phu nut--nho" id="xoa-tkb">Xóa hết số phút</button>
+          </div>
+        </div>
+
+        <p class="ghi-chu-nho">Một phút vận động mạnh có thể tính bằng hai phút vận động vừa.</p>
+      </section>
+
+      <!-- Mẹo khi phải ngồi lâu -->
+      <section class="phan" aria-labelledby="tieu-de-meo">
+        <h2 id="tieu-de-meo" class="tieu-de-phan">Khi phải ngồi lâu</h2>
+
+        <ul class="danh-sach">
+          <li>Cứ ngồi chừng một tiếng thì đứng dậy đi lại vài phút.</li>
+          <li>Mắt mỏi thì dùng quy tắc 20-20-20: sau 20 phút nhìn màn hình, nhìn ra xa khoảng 6 mét trong 20 giây.</li>
+          <li>Quãng ngắn thì đi bộ, tầng thấp thì leo cầu thang.</li>
+        </ul>
+      </section>
+
+      <!-- Lật trang -->
+      <nav class="lat-trang" aria-label="Lật trang">
+        <a class="truoc" href="so-thich.html">
+          <span class="nhan">Trang trước</span>
+          <span class="ten">Sở thích</span>
+        </a>
+        <a class="sau" href="lien-he.html">
+          <span class="nhan">Trang sau</span>
+          <span class="ten">Liên hệ và lưu bút</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- ===== CHÂN TRANG ===== -->
+    <footer class="chan-trang">
+      <p><strong>Đoàn Văn Thành</strong>, lớp CNTT3.K24, Khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+      <p>Đồ án học phần Phát triển ứng dụng web, năm học 2026 - 2027.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/the-thao.js" defer></script>
+</body>
+</html>
