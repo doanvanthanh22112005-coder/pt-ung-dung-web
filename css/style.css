@@ -1972,7 +1972,7 @@ textarea {
   position: absolute;
   top: -24px;
   border-radius: 80% 10% 80% 10%;
-  background: #f2c94c;
+  background: var(--phuong);
   opacity: 0.8;
   animation-name: phuong-roi;
   animation-timing-function: linear;
