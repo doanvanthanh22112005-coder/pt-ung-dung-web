@@ -1773,3 +1773,275 @@ textarea {
     clip-path: none;
   }
 }
+
+
+/* ---------- 13. HIỆU ỨNG CHUYỂN ĐỘNG ---------- */
+
+/* Các lớp cho-hien, da-hien do tệp js/hieu-ung.js gắn vào.
+   Không có JavaScript thì các lớp này không xuất hiện, nội dung vẫn hiện đủ. */
+
+/* Mở trang: nội dung nổi nhẹ lên, giống vừa lật sang một trang vở */
+@keyframes noi-len {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.trang-vo > .so-trang,
+.trang-vo .thu-ngay,
+.tieu-de-trang,
+.doan-mo-dau,
+.hang-nut,
+.nhan-vo,
+.bang-lop {
+  animation: noi-len 0.6s ease-out both;
+}
+
+.tieu-de-trang {
+  animation-delay: 0.08s;
+}
+
+.doan-mo-dau {
+  animation-delay: 0.18s;
+}
+
+.hang-nut {
+  animation-delay: 0.28s;
+}
+
+.nhan-vo {
+  animation-delay: 0.2s;
+}
+
+/* Tên trường trên bảng hiện dần như đang viết phấn */
+@keyframes viet-phan {
+  from {
+    clip-path: inset(-30% 100% -40% -4%);
+  }
+
+  to {
+    clip-path: inset(-30% -4% -40% -4%);
+  }
+}
+
+.bang-lop h1 {
+  animation: viet-phan 1.5s ease-out 0.45s both;
+}
+
+/* Nội dung hiện dần khi cuộn tới */
+.cho-hien {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.7s ease-out;
+}
+
+.cho-hien--nho {
+  translate: 0 14px;
+  transition-duration: 0.5s;
+  transition-delay: var(--tre, 0s);
+}
+
+.cho-hien.da-hien {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Thanh báo đã đọc tới đâu: một vạch đỏ chạy ở mép trên màn hình */
+.thanh-doc {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.thanh-doc i {
+  display: block;
+  height: 100%;
+  background: var(--phuong);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Đầu trang đổ bóng khi đã cuộn xuống */
+.dau-trang {
+  transition: box-shadow 0.25s ease;
+}
+
+.dau-trang.da-cuon {
+  box-shadow: 0 6px 18px rgba(29, 27, 58, 0.12);
+}
+
+/* Nút lên đầu trang */
+.len-dau {
+  position: fixed;
+  z-index: 30;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--muc-tim);
+  border-radius: 50%;
+  background: var(--giay-noi);
+  color: var(--muc-tim);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ke-o-dam);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease,
+    visibility 0.25s,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.len-dau.dang-hien {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+.len-dau:hover {
+  background: var(--muc-tim);
+  color: var(--chu-tren-nut);
+}
+
+/* Nút bấm nhấc lên khi rê chuột, nhãn vở và ảnh thẻ nghiêng theo chuột */
+.nut {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    translate 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.nut:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 14px rgba(29, 27, 58, 0.16);
+}
+
+.nut:active {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+.nhan-vo,
+.anh-the {
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.du-an > li {
+  transition:
+    opacity 0.5s ease-out,
+    translate 0.5s ease-out,
+    background-color 0.2s ease;
+  transition-delay: var(--tre, 0s), var(--tre, 0s), 0s;
+}
+
+.du-an > li:hover {
+  background-color: var(--giay-phu);
+}
+
+/* Cánh phượng rơi ở trang Trường THPT */
+.canh-phuong {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.canh-phuong i {
+  position: absolute;
+  top: -24px;
+  border-radius: 80% 10% 80% 10%;
+  background: var(--phuong);
+  opacity: 0.8;
+  animation-name: phuong-roi;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes phuong-roi {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(var(--lech, 8vw), 108vh) rotate(540deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .len-dau {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Người chọn "giảm chuyển động": tắt hết các hiệu ứng ở trên */
+@media (prefers-reduced-motion: reduce) {
+  .trang-vo > .so-trang,
+  .trang-vo .thu-ngay,
+  .tieu-de-trang,
+  .doan-mo-dau,
+  .hang-nut,
+  .nhan-vo,
+  .bang-lop,
+  .bang-lop h1 {
+    animation: none;
+  }
+
+  .cho-hien {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+
+  .len-dau,
+  .dau-trang,
+  .nhan-vo,
+  .anh-the {
+    transition: none;
+  }
+
+  .nut:hover {
+    translate: 0 0;
+  }
+
+  .canh-phuong {
+    display: none;
+  }
+}
+
+@media print {
+  .cho-hien {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .thanh-doc,
+  .len-dau,
+  .canh-phuong {
+    display: none;
+  }
+}

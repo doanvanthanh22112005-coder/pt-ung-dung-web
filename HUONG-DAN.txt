@@ -77,3 +77,10 @@ MSSV 233148201127 - Lớp CNTT3.K24 - Trường Đại học Hải Phòng
    - Chế độ Giấy hoặc Bảng cũng được nhớ bằng localStorage.
    - Giao diện tự co giãn theo ba mức: màn hình rộng, dưới 1000px và
      dưới 760px (điện thoại).
+
+CẬP NHẬT THÁNG 12/2026
+- Ảnh chân dung ở trang Giới thiệu là tệp images/anh-the.jpg (tỉ lệ 3x4).
+  Muốn đổi ảnh: chép ảnh mới đè lên tệp này, giữ nguyên tên.
+- Các hiệu ứng chuyển động nằm trong js/hieu-ung.js và phần 13 của
+  css/style.css. Muốn tắt hết hiệu ứng: xóa dòng nạp js/hieu-ung.js ở
+  cuối năm tệp HTML.
